@@ -19,20 +19,355 @@
 
 /* ===== VARIABLES : charte graphique ===== */
 
+:root {
+  --couleur-principale: #092c20;
+  --couleur-secondaire:#a3d65c;
+  --couleur-texte: #ffffff;
+  --couleur-texte-secondaire: #d0d9d3;
+  --couleur-verre: rgba(255,255,255,0.12);
+
+  --police-titres: Oswald, sans serif;
+  --police-texte: Oswald, sans serif;
+
+  --espace: 25px;
+  --arrondi: 25px;
+}
 
 /* ===== BASE ===== */
 
+*{
+  margin: 0;
+  padding: 0;
+  box-sixing: border-box;
+}
+
+body {
+  font-family: var(--police-texte);
+  color: var(--couleur-texte);
+  background-color: var(--couleur-principale);
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
 
 /* ===== EN-TÊTE ET MENU ===== */
 
+header {
+
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   padding: 25px 5%;
+
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+
+   z-index: 10;
+
+}
+
+/* LOGO */
+
+.logo {
+  font-family: var(--police-titres);
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--couleur-texte);
+
+}
+
+.logo img {
+  width: 70px;
+  display: block;
+}
+
+main > h1 {
+  position: absolute;
+  left: -9999px;
+}
+
+/* NAVIGATION */
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: var(--couleur-texte);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a[aria-current="page"] {
+  color: var(--couleur-secondaire);
+}
 
 /* ===== CONTENU ===== */
 
+/* SECTION D'ACCUEIL */
+
+.accueil {
+  min-height: 100vh;
+  padding: 180px 5% 40px;
+
+  position: relative;
+
+  background-image: linear linear-gradient(
+    rgba(3,35,24,0.45),
+    rgba(3,35,24,0.65)
+  ),
+  url("../images/cartographie\ par\ drone.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ===== DEUXIEME SECTION : PRESENTATION ===== */
+
+.presentation {
+    background-color: #9bd83e;
+
+    padding: 35px 5%;
+    min-height: 550px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.8fr;
+    grid-template-rows: auto auto;
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* CARTES BLANCHES */
+
+.carte-info {
+    background-color: #f5f5f0;
+    color: #17251c;
+
+    padding: 25px;
+    border-radius: 25px;
+}
+
+.carte-info h2 {
+    font-family: var(--police-titres);
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.carte-info p {
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+
+/* BLOC APPRENTISSAGE */
+
+.apprentissage {
+    grid-column: 1 / 3;
+}
+
+.apprentissage ul {
+    padding-left: 22px;
+}
+
+.apprentissage li {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+
+/* BOUTON EXPLORER */
+
+.explorer {
+    grid-column: 3;
+    grid-row: 1 / 3;
+
+    align-self: center;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background-color: #10251c;
+    color: white;
+
+    padding: 20px;
+    border-radius: 25px;
+
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+
+    transition: background-color 0.3s ease;
+}
+
+
+.explorer:hover {
+    background-color: #244d32;
+}
+
+
+/* TITRE PRINCIPAL DU HTML */
+
+.accueil  h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* NUMERO 01 */
+
+.numero {
+  display: block;
+  color: #a3d65c;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* GRAND TIRE DRONE */
+
+ .accueil h2 {
+  font-size: clamp(90px, 16vw, 180px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 5px;
+ }
+
+ /* SLOGAN */
+
+.slogan {
+  font-size: clamp(18px, 3vw, 38px);
+  letter-spacing: 10px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* BARRE DE DECOUVERTE */
+
+.decouverte {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+  padding: 25px 30px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+}
+
+/* === CAPSULE VIDEO === */
+
+.video {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    padding-right: 20px;
+}
+
+.video p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.video a {
+    color: #a3d65c;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* === BOUTON DE LECTURE === */
+
+.video .lecture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    color: white;
+    font-size: 25px;
+}
+
+/* === CATEGORIES ====  */
+
+.categorie h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.categorie p {
+    color: #d0d9d3;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.categorie a {
+    color: #a3d65c;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
 /* ===== FORMULAIRES ===== */
 
 
 /* ===== PIED DE PAGE ===== */
 
+footer {
+    background-color: #092c20;
+    padding: 20px 5%;
+    text-align: center;
+    color: #d0d9d3;
+    font-size: 13px;
+}
+
+
 
 /* ===== RESPONSIVE ===== */
+
+  /* TELEPHONES */
+
+  @media screen and (max-width: 550px) {
+
+    .decouverte {
+      grid-template-columns: 1fr;
+    }
+    
+    .accueil h2 {
+      font-size: 75px;
+    }
+
+    .slogan {
+      font-size: 16px;
+      letter-spacing:  3px;
+    }
+  }
