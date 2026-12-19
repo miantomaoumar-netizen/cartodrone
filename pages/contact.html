@@ -11,7 +11,7 @@
 </head>
 <body>
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo"><img src="../images/logo-cartodrone.png" alt="CartoDrone"></a>
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -27,7 +27,104 @@
 
   <main>
     <h1>Contact</h1>
+    <section class="titre-page">
+            <h1>CONTACTEZ-NOUS</h1>
+            <div class="trait-vert"></div>
+            <p>Une question sur ta parcelle ? Remplis le formulaire ci-dessous</p>
+    </section>
+    <section class="contact-container">
+         <div class="contact-info">
+                  <div class="info-item">
+                    <div class="icone">📍</div>
+                    <div>
+                        <h3>Lieu</h3>
+                        <p>Yamoussoukro, INPHB Nord Digital
+                        Farming School(DFS)</p>
+                    </div>
+          </div>
+           <div class="info-item">
+                    <div class="icone">✉</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>miantomaoumar@gmail.com</p>
+                    </div>
+                </div>
 
+                <div class="info-item">
+                    <div class="icone">☎</div>
+                    <div>
+                        <h3>Téléphone</h3>
+                        <p>+ 225 0151025778</p>
+                    </div>
+                </div>
+            </div>
+             <div class="contact-form">
+
+                <form>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nom">Votre nom</label>
+                            <input type="text" id="nom"
+                            name="nom" placeholder="Votre nom">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Votre email</label>
+                            <input type="email" id="email"
+                            name="email" placeholder="Votre email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profil">Tu es</label>
+                            <select id="profil" name="profil">
+                                <option value="">Choisir...</option>
+                                <option>Agriculteur</option>
+                                <option>Etudiant</option>
+                                <option>Chercheur</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="objet">Objet de la demande</label>
+                            <select id="objet" name="objet">
+                                <option value="">Choisir...</option>
+                                <option>Cartographie</option>
+                                <option>Analyse du sol</option>
+                                <option>Recommandation</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="culture">Culture concernée</label>
+                            <select id="culture" name="culture">
+                                <option value="">Choisir...</option>
+                                <option>Maïs</option>
+                                <option>Riz</option>
+                                <option>Cacao</option>
+                                <option>Manioc</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group message-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message"
+                        rows="5" placeholder="Votre message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-envoyer">Envoyez →</button>
+
+                </form>
+
+            </div>
+    </section>
+    
     <!-- TODO :
       Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
       ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
@@ -37,7 +134,7 @@
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SERIFOU CHEICK OUMAR </p>
   </footer>
 </body>
 </html>
