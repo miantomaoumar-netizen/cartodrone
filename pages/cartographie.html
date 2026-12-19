@@ -11,7 +11,7 @@
 </head>
 <body>
   <header>
-    <a href="../index.html">CartoDrone</a>
+     <a href="../index.html" class="logo"><img src="../images/logo-cartodrone.png" alt="CartoDrone"></a>
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -27,7 +27,79 @@
 
   <main>
     <h1>Cartographie de la parcelle par drone</h1>
+     <section class="hero">
+      <div>
+        <h1>Cartographier une parcelle <span>avec un drone</span></h1>
+        <p>Cinq étapes, du plan de vol à la surface</p>
+      </div>
+    </section>
 
+    <div class="contenu">
+
+      <section class="etapes">
+
+        <div class="etape">
+          <div class="rond">1</div>
+          <div class="carte">
+            <h3>Planification</h3>
+            <p>Dessiner la parcelle, poser 5 cibles, régler le plan de vol.</p>
+            <span class="etiquette">QGIS · QField · QGroundControl</span>
+          </div>
+        </div>
+
+        <div class="etape">
+          <div class="rond">2</div>
+          <div class="carte">
+            <h3>Collecte</h3>
+            <p>Le drone suit les lignes de vol et prend les photos.</p>
+            <span class="etiquette">Drone</span>
+          </div>
+        </div>
+
+        <div class="etape">
+          <div class="rond">3</div>
+          <div class="carte">
+            <h3>Traitement</h3>
+            <p>Le logiciel aligne les photos, fait le nuage 3D puis l'orthomosaïque.</p>
+            <span class="etiquette">WebODM</span>
+          </div>
+        </div>
+
+        <div class="etape">
+          <div class="rond">4</div>
+          <div class="carte">
+            <h3>Carte obtenue</h3>
+            <p>Orthophoto, relief et courbes de niveau, avec légende et échelle.</p>
+            <span class="etiquette">QGIS</span>
+          </div>
+        </div>
+
+        <div class="etape">
+          <div class="rond">5</div>
+          <div class="carte">
+            <h3>Surface</h3>
+            <p>m² ÷ 10 000 = hectares. Exemple : 200 × 200 m = 40 000 m² = 4 ha.</p>
+            <span class="etiquette">QGIS</span>
+          </div>
+        </div>
+
+      </section>
+
+       <section>
+        <h2>Ma capsule <span>vidéo</span></h2>
+        <video class="video" controls src="../media/capsule-cartographie.mp4"></video>
+        </section>
+
+      <section>
+        <h2>Pour aller <span>plus loin</span></h2>
+        <ul class="liens">
+          <li><a href="https://www.qgis.org/documentation/" target="_blank" rel="noopener">Documentation officielle de QGIS</a></li>
+          <li><a href="https://docs.webodm.net/" target="_blank" rel="noopener">Documentation de WebODM</a></li>
+        </ul>
+      </section>
+
+
+    </div>
     <!-- TODO :
       Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
       planification de la mission, collecte, traitement, carte obtenue et surface.

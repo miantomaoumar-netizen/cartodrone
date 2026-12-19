@@ -26,8 +26,8 @@
   --couleur-texte-secondaire: #d0d9d3;
   --couleur-verre: rgba(255,255,255,0.12);
 
-  --police-titres: Oswald, sans serif;
-  --police-texte: Oswald, sans serif;
+  --police-titres: Oswald, sans-serif;
+  --police-texte: Oswald, sans-serif;
 
   --espace: 25px;
   --arrondi: 25px;
@@ -38,9 +38,8 @@
 *{
   margin: 0;
   padding: 0;
-  box-sixing: border-box;
+  box-sizing: border-box;
 }
-
 body {
   font-family: var(--police-texte);
   color: var(--couleur-texte);
@@ -56,17 +55,17 @@ a{
 
 header {
 
-   position: absolute;
-   top: 0;
-   left: 0;
-   width: 100%;
-   padding: 25px 5%;
+  position: absolute;
+  top: 1;
+  left: 0;
+  width: 100%;
+  padding: 25px 5%;
 
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
-   z-index: 10;
+  z-index: 10;
 
 }
 
@@ -118,20 +117,21 @@ nav ul li a[aria-current="page"] {
 
 .accueil {
   min-height: 100vh;
-  padding: 180px 5% 40px;
-
+  padding: 240px 5% 20px;
   position: relative;
 
-  background-image: linear linear-gradient(
-    rgba(3,35,24,0.45),
-    rgba(3,35,24,0.65)
+  display: flex;
+  flex-direction: column;
+
+  background-image: linear-gradient(
+    rgba(3,35,24,0.15),
+    rgba(3,35,24,0.35)
   ),
-  url("../images/cartographie\ par\ drone.jpg");
+  url("../images/cartographie-drone.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
-
 
 /* ===== DEUXIEME SECTION : PRESENTATION ===== */
 
@@ -619,6 +619,193 @@ body:has(.apropos-intro) nav ul li a[aria-current="page"] {
   color: #1e2a44;
 }
 
+/* ===== PAGE CARTOGRAPHIE ===== */
+
+/* Nouvelles couleurs pour cette page */
+:root {
+  --vert-fonce: #14501A;        
+  --vert-carte: #46A870;       
+  --vert-etiquette: #2F8A57;    
+  --vert-accent: #5E9E1F;       
+}
+
+/* Cette page a un fond blanc (comme Contact et À propos) */
+body:has(.contenu) {
+  background-color: #ffffff;
+  color: var(--vert-fonce);
+}
+
+/* Le menu et le logo viennent du style commun plus haut :
+   le lien de la page ouverte devient vert tout seul grâce à aria-current */
+
+/* LE MENU : il ne dépasse plus de l'écran (les liens passent à la ligne si besoin) */
+
+header {
+  gap: 20px;                          
+}
+
+.logo {
+  flex: none;                         
+  white-space: nowrap;                
+}
+
+header nav ul {
+  flex-wrap: wrap;                    
+  justify-content: flex-end;          
+  gap: 12px 30px;                     
+}
+
+@media screen and (max-width: 1200px) {
+
+  header nav ul {
+    gap: 10px 20px;                   
+  }
+
+  header nav ul li a {
+    letter-spacing: 1px;              
+  }
+}
+/* LE TITRE : grand bandeau vert foncé (le menu est posé dessus) */
+
+.hero {
+  background-color: var(--couleur-principale); 
+  color: var(--couleur-texte);                 
+  border-radius: 0 0 28px 28px;              
+  padding: 140px 10% 40px;                      
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 56px);           
+  line-height: 1.1;
+  max-width: 620px;
+}
+
+.hero h1 span {
+  color: var(--couleur-secondaire);           
+}
+
+.hero p {
+  color: var(--couleur-texte-secondaire);
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* LE CONTENU SOUS LE BANDEAU */
+
+.contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 5% 60px;
+}
+
+.contenu,
+.contenu * {
+  box-sizing: border-box;                     
+}
+
+.contenu section {
+  margin-bottom: 30px;                         
+}
+
+.contenu h2 {
+  font-family: var(--police-titres);
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.contenu h2 span {
+  color: var(--vert-accent);
+}
+
+.contenu a {
+  color: var(--vert-accent);
+}
+
+.liens {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+/* La vidéo : on annule le style de la capsule de l'accueil (même nom .video) */
+.contenu .video {
+  display: block;
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-height: 480px;
+  background-color: #000000;
+  border-radius: var(--arrondi);
+}
+
+/* LES CARTES VERTES */
+
+.carte {
+  background-color: var(--vert-carte);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.carte h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.carte p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f0faea;
+}
+
+.etiquette {
+  display: inline-block;
+  background-color: var(--vert-etiquette);
+  color: #e8f7dc;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* LES RONDS NUMÉROTÉS */
+
+.rond {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;                          
+  background-color: var(--couleur-secondaire); 
+  color: var(--vert-fonce);
+  font-weight: bold;
+  font-size: 18px;
+
+  display: flex;                               
+  align-items: center;
+  justify-content: center;
+  flex: none;                                  
+}
+
+/* LES 5 ÉTAPES */
+
+.etapes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;              
+  gap: 18px;
+}
+
+.etape {
+  display: flex;                               
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.etape .carte {
+  flex: 1;
+}
+
+.etape:last-child {
+  grid-column: span 2;                         
+}
+
 /* ===== PIED DE PAGE ===== */
 
 footer {
@@ -693,5 +880,22 @@ footer {
 
     .domaine h2 {
       font-size: 3rem;
+    }
+  }
+
+  /* PAGE CARTOGRAPHIE SUR TÉLÉPHONE */
+
+  @media screen and (max-width: 768px) {
+
+    .hero {
+      padding-top: 120px;
+    }
+
+    .etapes {
+      grid-template-columns: 1fr;   /* une seule colonne */
+    }
+
+    .etape:last-child {
+      grid-column: auto;
     }
   }
