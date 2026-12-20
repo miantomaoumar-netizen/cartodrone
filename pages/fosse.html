@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
   <meta name="description" content="Réaliser une fosse pédologique et lire les horizons du sol : méthode, observations et photos de terrain.">
   <title>Fosse pédologique — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
 <body>
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo"><img src="../images/logo-cartodrone.png" alt="CartoDrone"></a>
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -28,16 +30,162 @@
   <main>
     <h1>La fosse pédologique</h1>
 
-    <!-- TODO :
-      Expliquez comment réaliser une fosse pédologique et décrivez les horizons
-      observés (profondeur, couleur, texture, structure, racines), avec vos photos,
-      votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-fosse.md.
-    -->
+    <section class="hero hero-fosse">
+      <div>
+        <h1>La fosse <span>pédologique</span></h1>
+        <p>Ouvrir une fenêtre dans le sol pour lire ses couches</p>
+      </div>
+    </section>
+
+    <div class="contenu fosse">
+
+      <section class="ligne">
+        <div class="carte large">
+          <h3>C'est quoi ?</h3>
+          <p>Une tranchée creusée dans le sol pour observer et décrire ses couches, appelées horizons.</p>
+        </div>
+        <div class="carte etroit">
+          <h3>Sécurité</h3>
+          <p>Au-delà de 1,20 m : on étaye les parois. Jamais seul dans la fosse. Casque obligatoire.</p>
+        </div>
+      </section>
+
+      <section class="minis">
+
+        <div class="carte mini">
+          <img class="visuel" src="../media/eau.jpg" alt="De l'eau dans le sol">
+          <h3>Eau</h3>
+          <p>Réserve d'eau</p>
+        </div>
+
+        <div class="carte mini">
+          <img class="visuel" src="../media/air.jpg" alt="Des racines qui respirent dans le sol">
+          <h3>Air</h3>
+          <p>Racines qui respirent</p>
+        </div>
+
+        <div class="carte mini">
+          <img class="visuel" src="../media/nutriments.jpg" alt="Les nutriments du sol">
+          <h3>Nutriments</h3>
+          <p>Réserve minérale</p>
+        </div>
+
+      </section>
+
+      <section>
+        <h2>Comment réaliser <span>une fosse ?</span></h2>
+        <div class="pas-liste">
+
+          <div class="carte pas">
+            <img class="visuel" src="../media/etape-1-choisir.jpg" alt="Choisir l'endroit avec le GPS">
+            <div class="pas-titre">
+              <div class="rond">1</div>
+              <h3>Choisir</h3>
+            </div>
+            <p>L'endroit avec la carte du drone et le GPS</p>
+            <span class="etiquette">GPS · Carte</span>
+          </div>
+
+          <div class="carte pas">
+            <img class="visuel" src="../media/etape-2-creuser.jpg" alt="Creuser la fosse avec une pioche">
+            <div class="pas-titre">
+              <div class="rond">2</div>
+              <h3>Creuser</h3>
+            </div>
+            <p>Jusqu'à la roche ou la couche dure</p>
+            <span class="etiquette">Pioche</span>
+          </div>
+
+          <div class="carte pas">
+            <img class="visuel" src="../media/etape-3-nettoyer.jpg" alt="Gratter la paroi avec une truelle">
+            <div class="pas-titre">
+              <div class="rond">3</div>
+              <h3>Nettoyer</h3>
+            </div>
+            <p>Gratter la paroi à la truelle</p>
+            <span class="etiquette">Truelle</span>
+          </div>
+
+          <div class="carte pas">
+            <img class="visuel" src="../media/etape-4-mesurer.jpg" alt="Mesurer les couches avec un décamètre">
+            <div class="pas-titre">
+              <div class="rond">4</div>
+              <h3>Mesurer</h3>
+            </div>
+            <p>Marquer chaque couche, mesurer en cm</p>
+            <span class="etiquette">Décamètre</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>Les horizons : <span>les couches du sol</span></h2>
+        <div class="horizons">
+
+          <img class="visuel" src="../media/profil-sol.jpg" alt="Les couches d'un profil de sol">
+
+          <ul class="liste-horizons">
+            <li class="horizon">
+              <span class="bloc o">O</span>
+              <div><strong>O : Litière</strong><small>Matière organique en surface</small></div>
+            </li>
+            <li class="horizon">
+              <span class="bloc a">A</span>
+              <div><strong>A : Humifère</strong><small>Foncé, très vivant</small></div>
+            </li>
+            <li class="horizon">
+              <span class="bloc e">E</span>
+              <div><strong>E : Lessivé</strong><small>Clair, appauvri</small></div>
+            </li>
+            <li class="horizon">
+              <span class="bloc b">B</span>
+              <div><strong>B : Accumulation</strong><small>Argile, fer</small></div>
+            </li>
+            <li class="horizon">
+              <span class="bloc c">C</span>
+              <div><strong>C : Matériau parental</strong><small>Roche altérée</small></div>
+            </li>
+          </ul>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>Exemple <span>d'un horizon B</span></h2>
+        <div class="exemple">
+          <img class="visuel" src="../media/horizon-b.jpg" alt="Un horizon B argileux">
+
+          <div class="tableau-horizon">
+            <table>
+              <tr><th scope="row">Profondeur</th><td>35 - 72 cm</td></tr>
+              <tr><th scope="row">Couleur</th><td>7.5YR 5/6 (jaune-brun)</td></tr>
+              <tr><th scope="row">Texture</th><td>Argileuse</td></tr>
+              <tr><th scope="row">Structure</th><td>Polyédrique</td></tr>
+              <tr><th scope="row">Racines</th><td>Peu, fines, verticales</td></tr>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>Ma capsule <span>vidéo</span></h2>
+        <video class="video" controls src="../media/capsule-fosse.mp4"></video>
+      </section>
+
+      <section>
+        <h2>Pour aller <span>plus loin</span></h2>
+        <ul class="liens">
+          <li><a href="https://www.fao.org/soils-portal/" target="_blank" rel="noopener">Portail des sols de la FAO</a></li>
+        </ul>
+      </section>
+
+    </div>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Serifou Miantoma Cheick Oumar</p>
   </footer>
 </body>
 </html>

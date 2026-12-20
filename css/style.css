@@ -26,6 +26,21 @@
   --couleur-texte-secondaire: #d0d9d3;
   --couleur-verre: rgba(255,255,255,0.12);
 
+  /* Couleurs ajoutées pour les pages Cartographie et Fosse pédologique */
+  --couleur-fond: #ffffff;           
+  --couleur-titre: #3a3a3a;          
+  --couleur-accent: #7cb518;          
+  --couleur-bandeau: #3d952c;         
+  --couleur-carte: #5cbe89;
+  --couleur-carte-fonce: #2a7858;     
+
+  /* Couleurs des horizons du sol */
+  --sol-o: #4a403c;                   
+  --sol-a: #6e5444;                  
+  --sol-e: #dccfbc;                   
+  --sol-b: #c8703a;                   
+  --sol-c: #cdb79e;                   
+
   --police-titres: Oswald, sans-serif;
   --police-texte: Oswald, sans-serif;
 
@@ -40,6 +55,7 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: var(--police-texte);
   color: var(--couleur-texte);
@@ -56,7 +72,7 @@ a{
 header {
 
   position: absolute;
-  top: 1;
+  top: 0;
   left: 0;
   width: 100%;
   padding: 25px 5%;
@@ -621,27 +637,17 @@ body:has(.apropos-intro) nav ul li a[aria-current="page"] {
 
 /* ===== PAGE CARTOGRAPHIE ===== */
 
-/* Nouvelles couleurs pour cette page */
-:root {
-  --vert-fonce: #14501A;        
-  --vert-carte: #46A870;       
-  --vert-etiquette: #2F8A57;    
-  --vert-accent: #5E9E1F;       
-}
-
 /* Cette page a un fond blanc (comme Contact et À propos) */
 body:has(.contenu) {
-  background-color: #ffffff;
-  color: var(--vert-fonce);
+  background-color: var(--couleur-fond);
+  color: var(--couleur-titre);
 }
-
-/* Le menu et le logo viennent du style commun plus haut :
-   le lien de la page ouverte devient vert tout seul grâce à aria-current */
 
 /* LE MENU : il ne dépasse plus de l'écran (les liens passent à la ligne si besoin) */
 
 header {
-  gap: 20px;                          
+  box-sizing: border-box;             
+  gap: 20px;                         
 }
 
 .logo {
@@ -651,7 +657,7 @@ header {
 
 header nav ul {
   flex-wrap: wrap;                    
-  justify-content: flex-end;          
+  justify-content: flex-end;         
   gap: 12px 30px;                     
 }
 
@@ -662,16 +668,17 @@ header nav ul {
   }
 
   header nav ul li a {
-    letter-spacing: 1px;              
+    letter-spacing: 1px;             
   }
 }
+
 /* LE TITRE : grand bandeau vert foncé (le menu est posé dessus) */
 
 .hero {
-  background-color: var(--couleur-principale); 
-  color: var(--couleur-texte);                 
-  border-radius: 0 0 28px 28px;              
-  padding: 140px 10% 40px;                      
+  background-color: var(--couleur-principale);
+  color: var(--couleur-texte);
+  border-radius: 0 0 28px 28px;                
+  padding: 140px 5% 40px;                     
 }
 
 .hero h1 {
@@ -700,11 +707,11 @@ header nav ul {
 
 .contenu,
 .contenu * {
-  box-sizing: border-box;                     
+  box-sizing: border-box;                      
 }
 
 .contenu section {
-  margin-bottom: 30px;                         
+  margin-bottom: 30px;                        
 }
 
 .contenu h2 {
@@ -714,11 +721,11 @@ header nav ul {
 }
 
 .contenu h2 span {
-  color: var(--vert-accent);
+  color: var(--couleur-accent);
 }
 
 .contenu a {
-  color: var(--vert-accent);
+  color: var(--couleur-accent);
 }
 
 .liens {
@@ -733,15 +740,15 @@ header nav ul {
   padding: 0;
   width: 100%;
   max-height: 480px;
-  background-color: #000000;
+  background-color: var(--couleur-principale);
   border-radius: var(--arrondi);
 }
 
 /* LES CARTES VERTES */
 
 .carte {
-  background-color: var(--vert-carte);
-  color: #ffffff;
+  background-color: var(--couleur-carte);
+  color: var(--couleur-texte);
   border-radius: 14px;
   padding: 16px;
 }
@@ -754,13 +761,13 @@ header nav ul {
 .carte p {
   font-size: 14px;
   line-height: 1.5;
-  color: #f0faea;
+  color: var(--couleur-texte);
 }
 
 .etiquette {
   display: inline-block;
-  background-color: var(--vert-etiquette);
-  color: #e8f7dc;
+  background-color: var(--couleur-carte-fonce);
+  color: var(--couleur-texte);
   font-size: 11px;
   padding: 3px 9px;
   border-radius: 10px;
@@ -773,15 +780,15 @@ header nav ul {
   width: 44px;
   height: 44px;
   border-radius: 50%;                          
-  background-color: var(--couleur-secondaire); 
-  color: var(--vert-fonce);
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-principale);
   font-weight: bold;
   font-size: 18px;
 
   display: flex;                               
   align-items: center;
   justify-content: center;
-  flex: none;                                  
+  flex: none;                                
 }
 
 /* LES 5 ÉTAPES */
@@ -793,7 +800,7 @@ header nav ul {
 }
 
 .etape {
-  display: flex;                               
+  display: flex;                              
   gap: 14px;
   align-items: flex-start;
 }
@@ -803,7 +810,251 @@ header nav ul {
 }
 
 .etape:last-child {
-  grid-column: span 2;                         
+  grid-column: span 2;                        
+}
+
+/* ===== PAGE FOSSE PÉDOLOGIQUE ===== */
+
+/* LE BANDEAU : vert clair, le titre est posé plus bas, sous le menu */
+
+.hero-fosse {
+  background-color: var(--couleur-bandeau);
+  padding: 190px 5% 40px;                      
+}
+
+.hero-fosse h1 {
+  font-size: clamp(30px, 3.4vw, 50px);
+  font-weight: 400;
+  max-width: none;
+}
+
+.hero-fosse p {
+  font-size: 15px;
+  margin-top: 25px;                           
+}
+
+/* LES TITRES DE SECTION */
+
+.fosse h2 {
+  color: var(--couleur-titre);
+  font-size: 26px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.fosse section {
+  margin-bottom: 55px;                         
+}
+
+/* LES CARTES MENTHE */
+
+.fosse .carte {
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.fosse .carte h3 {
+  font-size: 15px;
+}
+
+.fosse .carte p {
+  font-size: 13px;
+}
+
+/* LES CASES IMAGE (la classe "visuel" sert pour la case ET pour la vraie photo) */
+
+.visuel {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: var(--couleur-secondaire);
+}
+
+.emplacement-image {
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-principale);
+  font-size: 20px;
+
+  display: flex;                              
+  align-items: center;
+  justify-content: center;
+}
+
+/* C'EST QUOI ? + SÉCURITÉ */
+
+.fosse .ligne {
+  display: flex;
+  align-items: center;                        
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.fosse .large {
+  flex: 0 0 60%;
+  padding: 18px;
+}
+
+.fosse .etroit {
+  flex: 0 0 28%;
+}
+
+/* EAU, AIR, NUTRIMENTS */
+
+.fosse .minis {
+  display: flex;
+  justify-content: space-between;              
+}
+
+.fosse .mini {
+  flex: 0 0 24%;
+  text-align: left;
+}
+
+.fosse .mini .visuel {
+  height: 64px;
+  margin-bottom: 12px;
+}
+
+.fosse .mini h3 {
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.fosse .mini p {
+  margin-top: 4px;
+}
+
+/* LES 4 ÉTAPES : 3 cartes par ligne, la 4e passe à la ligne */
+
+.fosse .pas-liste {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px 60px;
+}
+
+.fosse .pas .visuel {
+  height: 90px;
+  margin-bottom: 14px;
+}
+
+.pas-titre {
+  display: flex;                               
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fosse .pas .rond {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.fosse .pas .etiquette {
+  margin-top: 14px;
+}
+
+/* LES HORIZONS : image + couches */
+
+.fosse .horizons {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.fosse .horizons .visuel {
+  width: 260px;
+  height: 260px;
+}
+
+.liste-horizons {
+  list-style: none;
+}
+
+.liste-horizons .horizon {
+  display: flex;                               
+  align-items: center;
+  gap: 30px;
+  height: 52px;                                
+}
+
+.liste-horizons .bloc {
+  width: 105px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.liste-horizons strong {
+  display: block;
+  font-size: 14px;
+  color: var(--couleur-titre);
+}
+
+.liste-horizons small {
+  font-size: 12px;
+  color: var(--couleur-titre);
+}
+
+/* La couleur de chaque couche (les couleurs sont dans la charte, en haut) */
+.o { background-color: var(--sol-o); color: var(--couleur-texte); }
+.a { background-color: var(--sol-a); color: var(--couleur-texte); }
+.e { background-color: var(--sol-e); color: var(--couleur-titre); }
+.b { background-color: var(--sol-b); color: var(--couleur-texte); }
+.c { background-color: var(--sol-c); color: var(--couleur-titre); }
+
+/* EXEMPLE D'UN HORIZON B */
+
+.fosse .exemple {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.fosse .exemple .visuel {
+  width: 250px;
+  height: 260px;
+}
+
+.tableau-horizon {
+  width: 270px;
+  background-color: var(--couleur-carte-fonce);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+.tableau-horizon table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableau-horizon th,
+.tableau-horizon td {
+  padding: 11px 0;
+  font-size: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--couleur-verre);
+}
+
+.tableau-horizon tr:last-child th,
+.tableau-horizon tr:last-child td {
+  border-bottom: none;                        
+}
+
+.tableau-horizon th {
+  width: 40%;
+  font-weight: 400;
+  color: var(--couleur-secondaire);           
+}
+
+.tableau-horizon td {
+  color: var(--couleur-texte);
 }
 
 /* ===== PIED DE PAGE ===== */
@@ -883,7 +1134,7 @@ footer {
     }
   }
 
-  /* PAGE CARTOGRAPHIE SUR TÉLÉPHONE */
+  /* PAGES CARTOGRAPHIE ET FOSSE SUR TÉLÉPHONE */
 
   @media screen and (max-width: 768px) {
 
@@ -891,11 +1142,45 @@ footer {
       padding-top: 120px;
     }
 
+    .hero-fosse {
+      padding-top: 140px;
+    }
+
     .etapes {
-      grid-template-columns: 1fr;   /* une seule colonne */
+      grid-template-columns: 1fr;               
     }
 
     .etape:last-child {
       grid-column: auto;
+    }
+
+    .fosse .ligne,
+    .fosse .minis {
+      flex-direction: column;                   
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .fosse .large,
+    .fosse .etroit,
+    .fosse .mini {
+      flex: none;
+      width: 100%;
+    }
+
+    .fosse .pas-liste {
+      grid-template-columns: 1fr;
+    }
+
+    .fosse .horizons,
+    .fosse .exemple {
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .fosse .horizons .visuel,
+    .fosse .exemple .visuel,
+    .tableau-horizon {
+      width: 100%;
     }
   }
