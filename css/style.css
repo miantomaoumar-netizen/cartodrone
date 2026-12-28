@@ -47,6 +47,14 @@
   --echelle-acide: #f4a261;
   --echelle-alcalin: #6cb8e6;
 
+  /* Couleurs de la page Recommandation */
+  --couleur-pale: #f3f6f3;
+  --statut-ok-fond: #e6f3d3;
+  --statut-precaution: #d9822b;
+  --statut-precaution-fond: #fbe9d6;
+  --statut-non: #c0392b;
+  --statut-non-fond: #f9dcdc;
+
   --police-titres: Oswald, sans-serif;
   --police-texte: Oswald, sans-serif;
 
@@ -1299,6 +1307,275 @@ header nav ul {
   color: var(--couleur-gris);
 }
 
+/* ===== PAGE RECOMMANDATION ===== */
+
+.verre .chiffre {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 6px 0 16px;
+}
+
+.verre .chiffre span {
+  font-size: 18px;
+}
+
+.verre .culture-etudiee {
+  border-top: 1px solid var(--couleur-verre);
+  padding-top: 12px;
+}
+
+.reco .duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 50px;
+  align-items: start;
+}
+
+.reco section {
+  margin-bottom: 0;
+}
+
+.reco > section {
+  margin-top: 50px;
+}
+
+.reco h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.titre-numero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.titre-numero .rond {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+}
+
+.choix-culture {
+  border: 1px solid var(--couleur-ligne);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.choix-culture fieldset {
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.choix-culture legend {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--couleur-gris);
+  margin-bottom: 12px;
+  float: left;
+  width: 100%;
+}
+
+.option {
+  display: block;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.option span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--couleur-pale);
+  border: 1px solid var(--couleur-pale);
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 12px;
+  color: var(--couleur-gris);
+}
+
+.option span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--couleur-gris);
+  border-radius: 50%;
+}
+
+.option input:checked + span {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-titre);
+}
+
+.option input:checked + span::before {
+  background-color: var(--couleur-titre);
+  border-color: var(--couleur-titre);
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--couleur-accent);
+}
+
+.bouton-reco {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-principale);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.carte-sombre {
+  background-color: var(--couleur-carte-fonce);
+  color: var(--couleur-texte);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.carte-sombre > p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.sol-mesures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sol-mesure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: var(--couleur-principale);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.sol-mesure strong {
+  font-size: 11px;
+}
+
+.sol-mesure .valeur {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.sol-mesure small {
+  font-size: 13px;
+}
+
+.sol-mesure em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--couleur-texte-secondaire);
+}
+
+.reco .lien-clair {
+  color: var(--couleur-secondaire);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ligne-statut {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ligne-statut .etiquette {
+  margin-top: 0;
+}
+
+.statut-reussir {
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-principale);
+}
+
+.exemple-resultat {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+.carte-sombre h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.raisons {
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.raisons li::before {
+  content: "• ";
+  color: var(--couleur-secondaire);
+}
+
+.statuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 11px;
+  color: var(--couleur-gris);
+}
+
+.pastille {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.pastille.ok {
+  background-color: var(--statut-ok-fond);
+  color: var(--couleur-accent);
+}
+
+.pastille.precaution {
+  background-color: var(--statut-precaution-fond);
+  color: var(--statut-precaution);
+}
+
+.pastille.non {
+  background-color: var(--statut-non-fond);
+  color: var(--statut-non);
+}
+
+.lien-retour {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.reco .tableau-resultats td,
+.reco .tableau-resultats thead th + th {
+  text-align: right;
+}
+
 /* ===== PIED DE PAGE ===== */
 
 footer {
@@ -1447,5 +1724,17 @@ footer {
     .methode,
     .analyses .resultats {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+
+    .reco .duo {
+      grid-template-columns: 1fr;
+    }
+
+    .choix-culture fieldset,
+    .sol-mesures {
+      grid-template-columns: 1fr 1fr;
     }
   }

@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
   <meta name="description" content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
   <title>Recommandation — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body>
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo"><img src="../images/logo-cartodrone.png" alt="CartoDrone"></a>
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -29,17 +31,129 @@
   <main>
     <h1>Outil de recommandation de cultures</h1>
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+    <section class="hero hero-analyses">
+      <div>
+        <span class="sur-titre">Conseil cultural</span>
+        <h1>Quelle culture <span>planter ?</span></h1>
+        <p>Choisis une culture. On te dit si elle peut réussir sur ta parcelle.</p>
+      </div>
+      <aside class="verre">
+        <span class="sur-titre">Parcelle d'exemple</span>
+        <p class="chiffre">4 <span>ha</span></p>
+        <p class="culture-etudiee">Culture étudiée : <strong id="culture-etudiee">Manioc</strong></p>
+      </aside>
+    </section>
+
+    <div class="contenu reco">
+
+      <div class="duo">
+
+        <section>
+          <div class="titre-numero">
+            <div class="rond">1</div>
+            <h2>Choisis <span>ta culture</span></h2>
+          </div>
+          <form id="formulaire-culture" class="choix-culture">
+            <fieldset>
+              <legend>Sélectionne la culture que tu souhaites planter.</legend>
+              <label class="option"><input type="radio" name="culture" value="manioc" checked><span>Manioc</span></label>
+              <label class="option"><input type="radio" name="culture" value="mais"><span>Maïs</span></label>
+              <label class="option"><input type="radio" name="culture" value="riz"><span>Riz</span></label>
+              <label class="option"><input type="radio" name="culture" value="arachide"><span>Arachide</span></label>
+              <label class="option"><input type="radio" name="culture" value="niebe"><span>Niébé</span></label>
+              <label class="option"><input type="radio" name="culture" value="igname"><span>Igname</span></label>
+            </fieldset>
+            <button type="submit" class="bouton-reco">Voir le résultat <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section>
+          <div class="titre-numero">
+            <div class="rond">2</div>
+            <h2>Ton sol <span>aujourd'hui</span></h2>
+          </div>
+          <div class="carte-sombre">
+            <p>Trois mesures de ta fosse et de tes analyses guident le choix de la culture.</p>
+            <div class="sol-mesures">
+              <div class="sol-mesure">
+                <strong>Profondeur utile</strong>
+                <span class="valeur" id="profondeur">— <small>cm</small></span>
+                <em>Fosse</em>
+              </div>
+              <div class="sol-mesure">
+                <strong>pH</strong>
+                <span class="valeur" id="ph">—</span>
+                <em>Analyses</em>
+              </div>
+              <div class="sol-mesure">
+                <strong>Drainage</strong>
+                <span class="valeur" id="drainage">—</span>
+                <em>Fosse</em>
+              </div>
+            </div>
+            <a href="analyses.html" class="lien-clair">Voir tes analyses →</a>
+          </div>
+        </section>
+
+        <section>
+          <div class="titre-numero">
+            <div class="rond">3</div>
+            <h2>Le <span>résultat</span></h2>
+          </div>
+          <div class="carte-sombre" id="resultat">
+            <p class="ligne-statut"><span class="etiquette statut-reussir">Peut réussir</span> <span class="exemple-resultat">Exemple de résultat</span></p>
+            <h3>Le manioc peut réussir ici</h3>
+            <ul class="raisons">
+              <li>Il supporte une faible profondeur du sol.</li>
+              <li>Le pH est dans la bonne zone (5,5 à 7).</li>
+              <li>Le drainage est suffisant.</li>
+            </ul>
+          </div>
+          <div class="statuts">
+            <span>Statuts possibles</span>
+            <span class="pastille ok">Peut réussir</span>
+            <span class="pastille precaution">Avec précautions</span>
+            <span class="pastille non">Déconseillée</span>
+          </div>
+          <a href="recommandation.html" class="lien-retour">← Choisir une autre culture</a>
+        </section>
+
+        <section>
+          <div class="titre-numero">
+            <div class="rond">4</div>
+            <h2>Ce qu'il faut <span>ajouter</span></h2>
+          </div>
+          <table class="tableau-resultats">
+            <thead>
+              <tr><th scope="col">Élément</th><th scope="col">Par hectare</th><th scope="col">Parcelle (4 ha)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Azote (N)</th><td>XX kg</td><td>XX kg</td></tr>
+              <tr><th scope="row">Phosphore (P)</th><td>XX kg</td><td>XX kg</td></tr>
+              <tr><th scope="row">Potassium (K)</th><td>XX kg</td><td>XX kg</td></tr>
+              <tr><th scope="row">Matière organique</th><td>XX t</td><td>XX t</td></tr>
+            </tbody>
+          </table>
+          <div class="retenir">
+            <h3>À retenir</h3>
+            <p>Pour la parcelle, multiplie la quantité par hectare par le nombre d'hectares.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <section>
+        <h2>Pour aller <span>plus loin</span></h2>
+        <ul class="liens">
+          <li><a href="https://www.fao.org/soils-portal/" target="_blank" rel="noopener">Portail des sols de la FAO</a></li>
+        </ul>
+      </section>
+
+    </div>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SERIFOU CHEICK OUMAR</p>
   </footer>
 </body>
 </html>
