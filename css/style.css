@@ -41,6 +41,18 @@
   --sol-b: #c8703a;                   
   --sol-c: #cdb79e;                   
 
+  /* Couleurs de la page Analyses du sol */
+  --couleur-ligne: #e3e8e4;
+  --couleur-gris: #8a948e;
+  --echelle-acide: #f4a261;
+  --echelle-alcalin: #6cb8e6;
+
+  --police-titres: Oswald, sans-serif;
+  --police-texte: Oswald, sans-serif;
+
+  --espace: 25px;
+  --arrondi: 25px;
+
   --police-titres: Oswald, sans-serif;
   --police-texte: Oswald, sans-serif;
 
@@ -1057,6 +1069,236 @@ header nav ul {
   color: var(--couleur-texte);
 }
 
+/* ===== PAGE ANALYSES DU SOL ===== */
+
+.hero-analyses {
+  background-color: var(--couleur-principale);
+  padding: 150px 5% 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-analyses h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+}
+
+.sur-titre {
+  display: block;
+  color: var(--couleur-secondaire);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.verre {
+  flex: 0 0 360px;
+  background-color: var(--couleur-verre);
+  border: 1px solid var(--couleur-verre);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.verre h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.verre p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+}
+
+.verre .etiquette {
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-principale);
+  margin-top: 14px;
+}
+
+.analyses h2 {
+  font-weight: 400;
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.analyses section {
+  margin-bottom: 55px;
+}
+
+.mesures {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.mesure {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--couleur-carte-fonce);
+  color: var(--couleur-texte);
+  border-radius: 10px;
+  padding: 16px 14px;
+}
+
+.mesure .rond {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.mesure h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.mesure p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 14px;
+}
+
+.mesure .etiquette {
+  align-self: flex-start;
+  margin-top: auto;
+  background-color: var(--couleur-principale);
+}
+
+.methode {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pas-methode {
+  border: 1px solid var(--couleur-ligne);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.pas-methode .rond {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.pas-methode h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pas-methode p {
+  font-size: 12px;
+  color: var(--couleur-gris);
+  margin-left: 38px;
+}
+
+.analyses .resultats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.tableau-resultats {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableau-resultats th,
+.tableau-resultats td {
+  padding: 11px 12px;
+  font-size: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--couleur-ligne);
+}
+
+.tableau-resultats thead th {
+  color: var(--couleur-gris);
+  font-weight: 400;
+}
+
+.tableau-resultats tbody th {
+  font-weight: 500;
+}
+
+.tableau-resultats td {
+  color: var(--couleur-gris);
+}
+
+.note {
+  font-size: 11px;
+  color: var(--couleur-gris);
+  margin-top: 10px;
+}
+
+.carte-ph {
+  background-color: var(--couleur-carte-fonce);
+  color: var(--couleur-texte);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.carte-ph p {
+  font-size: 12px;
+  margin-bottom: 14px;
+  color: var(--couleur-texte-secondaire);
+}
+
+.echelle,
+.reperes {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 2fr;
+}
+
+.echelle span {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--couleur-principale);
+}
+
+.echelle .acide {
+  background-color: var(--echelle-acide);
+  border-radius: 6px 0 0 6px;
+}
+
+.echelle .bon {
+  background-color: var(--couleur-secondaire);
+}
+
+.echelle .alcalin {
+  background-color: var(--echelle-alcalin);
+  border-radius: 0 6px 6px 0;
+}
+
+.reperes span {
+  font-size: 10px;
+  margin-top: 6px;
+  color: var(--couleur-texte-secondaire);
+}
+
+.retenir {
+  margin-top: 22px;
+}
+
+.retenir h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.retenir p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--couleur-gris);
+}
+
 /* ===== PIED DE PAGE ===== */
 
 footer {
@@ -1182,5 +1424,28 @@ footer {
     .fosse .exemple .visuel,
     .tableau-horizon {
       width: 100%;
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+
+    .hero-analyses {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 130px;
+    }
+
+    .verre {
+      flex: none;
+      width: 100%;
+    }
+
+    .mesures {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .methode,
+    .analyses .resultats {
+      grid-template-columns: 1fr;
     }
   }

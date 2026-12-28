@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
   <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
   <title>Analyses du sol — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
 <body>
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo"><img src="../images/logo-cartodrone.png" alt="CartoDrone"></a>
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -26,18 +28,155 @@
   </header>
 
   <main>
-    <h1>Analyses du sol</h1>
+    <h1>Les analyses du sol</h1>
 
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
+    <section class="hero hero-analyses">
+      <div>
+        <span class="sur-titre">Comprendre son sol</span>
+        <h1>Les analyses <span>du sol</span></h1>
+        <p>Lire la fiche d'identité chimique d'un sol</p>
+      </div>
+      <aside class="verre">
+        <h3>Pourquoi analyser ?</h3>
+        <p>Le laboratoire mesure ce que l'œil ne voit pas : l'acidité et les réserves de nourriture du sol.</p>
+        <span class="etiquette">Échantillons par horizon</span>
+      </aside>
+    </section>
+
+    <div class="contenu analyses">
+
+      <section>
+        <h2>Les <span>5 mesures</span></h2>
+        <div class="mesures">
+
+          <div class="mesure">
+            <div class="rond">pH</div>
+            <h3>Acidité</h3>
+            <p>Indique si le sol est acide ou basique.</p>
+            <span class="etiquette">pH-mètre</span>
+          </div>
+
+          <div class="mesure">
+            <div class="rond">N</div>
+            <h3>Azote</h3>
+            <p>Fait pousser les feuilles.</p>
+            <span class="etiquette">Kjeldahl</span>
+          </div>
+
+          <div class="mesure">
+            <div class="rond">P</div>
+            <h3>Phosphore</h3>
+            <p>Aide les racines et les fleurs.</p>
+            <span class="etiquette">Bray</span>
+          </div>
+
+          <div class="mesure">
+            <div class="rond">K</div>
+            <h3>Potassium</h3>
+            <p>Rend la plante solide.</p>
+            <span class="etiquette">Acétate d'ammonium</span>
+          </div>
+
+          <div class="mesure">
+            <div class="rond">MO</div>
+            <h3>Matière organique</h3>
+            <p>Nourrit le sol et retient l'eau. Plus elle est élevée, plus le sol est vivant.</p>
+            <span class="etiquette">Walkley-Black</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>La méthode en <span>3 étapes</span></h2>
+        <div class="methode">
+
+          <div class="pas-methode">
+            <div class="pas-titre">
+              <div class="rond">1</div>
+              <h3>Prélever</h3>
+            </div>
+            <p>Un sachet par horizon, bien étiqueté.</p>
+          </div>
+
+          <div class="pas-methode">
+            <div class="pas-titre">
+              <div class="rond">2</div>
+              <h3>Mesurer</h3>
+            </div>
+            <p>Au laboratoire ou avec un kit de terrain.</p>
+          </div>
+
+          <div class="pas-methode">
+            <div class="pas-titre">
+              <div class="rond">3</div>
+              <h3>Lire les résultats</h3>
+            </div>
+            <p>On compare chaque valeur à une échelle.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="resultats">
+
+        <div>
+          <h2>Les <span>résultats</span></h2>
+          <table class="tableau-resultats">
+            <thead>
+              <tr><th scope="col">Mesure</th><th scope="col">Horizon A</th><th scope="col">Horizon B</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">pH</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Azote (N)</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Phosphore (P)</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Potassium (K)</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Matière organique</th><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="note">À remplir avec tes mesures</p>
+        </div>
+
+        <div>
+          <h2>Comment lire <span>le pH ?</span></h2>
+          <div class="carte-ph">
+            <p>Une échelle simple pour interpréter ton résultat.</p>
+            <div class="echelle">
+              <span class="acide">Acide</span>
+              <span class="bon">Bon</span>
+              <span class="alcalin">Alcalin</span>
+            </div>
+            <div class="reperes">
+              <span>3,5</span>
+              <span>5,5</span>
+              <span>7</span>
+            </div>
+          </div>
+          <div class="retenir">
+            <h3>À retenir</h3>
+            <p>Sous 5,5, le sol est acide : l'aluminium et le manganèse peuvent devenir toxiques. La plupart des cultures préfèrent un pH autour de 6,5.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section>
+        <h2>Ma capsule <span>vidéo</span></h2>
+        <video class="video" controls src="../media/capsule-analyses.mp4"></video>
+      </section>
+
+      <section>
+        <h2>Pour aller <span>plus loin</span></h2>
+        <ul class="liens">
+          <li><a href="https://www.fao.org/soils-portal/" target="_blank" rel="noopener">Portail des sols de la FAO</a></li>
+        </ul>
+      </section>
+
+    </div>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Serifou Miantoma Cheick Oumar</p>
   </footer>
 </body>
 </html>
