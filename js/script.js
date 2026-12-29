@@ -25,3 +25,14 @@
 
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
+
+const formulaireContact = document.querySelector("#formulaireContact");
+const messageContact = document.querySelector("#messageContact");
+
+if (formulaireContact && messageContact) {
+  formulaireContact.addEventListener("submit", (evenement) => {
+    evenement.preventDefault();
+    messageContact.textContent = "Merci, votre message est prêt à être envoyé.";
+    formulaireContact.reset();
+  });
+}
